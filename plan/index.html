@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><title>NYA Plan</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&display=swap">
+<style>
+:root { --ink:#000; --paper:#fff; --mute:#666; --line:#ddd; }
+* { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+html, body { margin:0; background:var(--paper); color:var(--ink); font-family:Inter, system-ui, sans-serif; font-size:16px; line-height:1.5; }
+header { background:var(--ink); color:#fff; padding:40px 0 32px; }
+.wrap { max-width:1000px; margin:0 auto; padding:0 16px; }
+.logo { height:44px; filter:brightness(0) invert(1); }
+h1 { font-size:clamp(44px, 9vw, 96px); font-weight:900; letter-spacing:-.05em; line-height:.9; margin:14px 0 0; }
+.sub { font-size:14px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; margin:14px 0 0; opacity:.75; }
+.prog { margin-top:22px; display:flex; align-items:center; gap:14px; }
+.prog .bar { flex:1; height:10px; border:2px solid #fff; border-radius:6px; overflow:hidden; }
+.prog .bar i { display:block; height:100%; width:0; background:#fff; transition:width .3s; }
+.prog b { font-size:28px; font-weight:900; letter-spacing:-.03em; white-space:nowrap; }
+section { padding:40px 0; border-bottom:2px solid var(--ink); }
+h2 { font-size:clamp(28px, 5vw, 44px); font-weight:900; letter-spacing:-.04em; line-height:1; margin:0 0 6px; }
+.kick { font-size:12px; font-weight:900; letter-spacing:.14em; text-transform:uppercase; color:var(--mute); margin:0 0 18px; }
+.grid { display:grid; gap:12px; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); }
+.card { border:2px solid var(--ink); border-radius:14px; padding:16px; background:#fff; }
+.card h3 { margin:0 0 6px; font-size:18px; font-weight:900; letter-spacing:-.01em; }
+.card p { margin:0 0 6px; }
+.card ul { margin:0; padding-left:18px; } .card li { margin:0 0 4px; }
+.num { font-size:40px; font-weight:900; letter-spacing:-.04em; line-height:1; }
+.links a { display:flex; justify-content:space-between; align-items:center; gap:10px; border:2px solid var(--ink); border-radius:14px; padding:16px; color:var(--ink); text-decoration:none; font-weight:900; font-size:18px; }
+.links a:hover { background:var(--ink); color:#fff; }
+.links small { display:block; font-size:12px; font-weight:700; letter-spacing:.06em; color:var(--mute); }
+.links a:hover small { color:#bbb; }
+.day { margin-top:26px; }
+.day h3 { font-size:22px; font-weight:900; margin:0 0 10px; display:flex; align-items:center; gap:10px; }
+.day h3 span { font-size:12px; letter-spacing:.12em; border:2px solid var(--ink); border-radius:20px; padding:2px 10px; }
+.task { display:grid; grid-template-columns:44px 1fr; gap:12px; border:2px solid var(--ink); border-radius:14px; padding:14px; margin-bottom:10px; background:#fff; }
+.task.done { background:#f2f2f2; }
+.task.done .tt, .task.done .td { text-decoration:line-through; color:var(--mute); }
+.chk { width:40px; height:40px; border:3px solid var(--ink); border-radius:10px; background:#fff; cursor:pointer; font-size:22px; font-weight:900; display:flex; align-items:center; justify-content:center; padding:0; }
+.task.done .chk { background:var(--ink); color:#fff; }
+.tt { font-size:18px; font-weight:900; letter-spacing:-.01em; }
+.td { font-size:15px; color:#222; margin-top:4px; }
+.td ul { margin:6px 0 0; padding-left:18px; } .td li { margin:0 0 3px; }
+.who { display:flex; gap:6px; margin-top:10px; flex-wrap:wrap; }
+.who button { font:inherit; font-size:11px; font-weight:900; letter-spacing:.1em; border:2px solid var(--ink); border-radius:20px; padding:4px 10px; background:#fff; color:var(--ink); cursor:pointer; }
+.who button.on { background:var(--ink); color:#fff; }
+.note { width:100%; margin-top:10px; font:inherit; font-size:14px; border:2px solid var(--line); border-radius:10px; padding:8px 10px; resize:vertical; min-height:38px; }
+.note:focus { outline:none; border-color:var(--ink); }
+.filters { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:6px; }
+.filters button { font:inherit; font-size:12px; font-weight:900; letter-spacing:.1em; border:2px solid var(--ink); border-radius:20px; padding:6px 14px; background:#fff; cursor:pointer; }
+.filters button.on { background:var(--ink); color:#fff; }
+.hidden { display:none; }
+table { width:100%; border-collapse:collapse; font-size:15px; }
+td { padding:8px 0; border-bottom:1px solid var(--line); vertical-align:top; } td:first-child { font-weight:900; width:110px; }
+footer { padding:30px 0 60px; color:var(--mute); font-size:13px; }
+footer button { font:inherit; font-size:12px; font-weight:900; letter-spacing:.1em; border:2px solid var(--mute); color:var(--mute); background:none; border-radius:20px; padding:6px 14px; cursor:pointer; }
+</style></head><body>
+
+<header><div class="wrap">
+<img class="logo" src="img/logo.png" alt="NYA">
+<h1>PLAN</h1>
+<p class="sub">Shooting di lancio · punto della situazione · 2 giorni per chiudere tutto</p>
+<div class="prog"><div class="bar"><i id="bar"></i></div><b id="cnt">0/0</b></div>
+</div></header>
+
+<section><div class="wrap">
+<h2>Il progetto</h2><p class="kick">In 30 secondi</p>
+<div class="grid">
+<div class="card"><h3>Il cliente</h3><p>NYA, fasce per capelli. 7 fasce, ognuna con un nome e una personalità. Il feed è una rivista anni 2000: ogni uscita è una Issue.</p></div>
+<div class="card"><h3>Le Issue</h3><ul><li><b>01 · 1 feb</b> Iris + Naïma</li><li><b>02 · 1 mar</b> Jade + Ruby</li><li><b>03 · 30 mar</b> Stevie + Lola + Rafa</li></ul></div>
+<div class="card"><h3>Chi fa cosa</h3><p><b>Noi:</b> idea, look, reference, organizzazione, riprese.<br><b>Cliente:</b> post-produzione, grafica, montaggio.<br><b>Linh / influencer:</b> 21 dei 60 post.</p></div>
+</div>
+<div class="grid" style="margin-top:12px">
+<div class="card"><div class="num">34</div>foto</div>
+<div class="card"><div class="num">11</div>video</div>
+<div class="card"><div class="num">60</div>post · 5 gen → 30 apr</div>
+<div class="card"><div class="num">8 GEN</div>primo post con il nostro materiale</div>
+</div>
+</div></section>
+
+<section><div class="wrap">
+<h2>Già deciso</h2><p class="kick">Non si torna indietro</p>
+<table>
+<tr><td>Materiale</td><td>34 foto + 11 video, tutti irrinunciabili. Per fascia: cover, close-up, full body, prodotto e 1 video. Per coppia/trio: cover + insieme + 1 video. Hero video da 60 s.</td></tr>
+<tr><td>Look</td><td>Uno per fascia.</td></tr>
+<tr><td>Casting</td><td><b>Nina</b> Stevie (+ truccatrice) · <b>Delfi</b> Lola → Jade · <b>Esther</b> Rafa → Naïma · <b>Carolina</b> Iris → Ruby. Ogni modella cambia personaggio una sola volta.</td></tr>
+<tr><td>Location</td><td><b>Arepa Queer, mattina:</b> Iris, Lola, Rafa, Stevie, trio (14 foto + 5 video).<br><b>Studio, pomeriggio:</b> prodotto, Naïma, Jade, Ruby, le due coppie, hero (20 foto + 6 video).</td></tr>
+<tr><td>Formati</td><td>Foto verticale 2:3 → la cliente ritaglia 4:5 e 9:16. Video verticale 9:16.</td></tr>
+<tr><td>File</td><td>PH = foto, V = video, HV0 = hero. Es. IR-PH1, IR-NA-V1. Cartelle FOTO / VIDEO → Issue → fascia.</td></tr>
+<tr><td>Fuori</td><td>Screen Test e Style File non sono nostri.</td></tr>
+</table>
+</div></section>
+
+<section><div class="wrap">
+<h2>Le app</h2><p class="kick">Già online</p>
+<div class="grid links">
+<a href="https://nya-teambrief.vercel.app" target="_blank" rel="noopener"><span>TEAM BRIEF<small>il progetto per tutta la squadra</small></span>→</a>
+<a href="https://nya-photographer.vercel.app" target="_blank" rel="noopener"><span>PHOTOGRAPHER<small>34 foto, da spuntare sul set</small></span>→</a>
+<a href="https://nya-videomaker.vercel.app" target="_blank" rel="noopener"><span>VIDEOMAKER<small>11 video, da spuntare sul set</small></span>→</a>
+</div>
+</div></section>
+
+<section><div class="wrap">
+<h2>Da fare</h2><p class="kick">In ordine · senza i look non si fa il resto</p>
+<div class="filters"><button data-f="all" class="on">TUTTO</button><button data-f="io">IO</button><button data-f="davide">DAVIDE</button><button data-f="open">DA FARE</button></div>
+<div id="tasks"></div>
+</div></section>
+
+<section><div class="wrap">
+<h2>Il giorno dello shooting</h2><p class="kick">Dopo questi 2 giorni resta solo questo</p>
+<div class="grid">
+<div class="card"><h3>Sul set</h3><ul><li>Fotografo e videomaker seguono le loro app.</li><li>Linh fa il backstage col telefono.</li></ul></div>
+<div class="card"><h3>Prima di andare via</h3><ul><li>Doppio backup di tutti i file.</li></ul></div>
+<div class="card"><h3>Consegna</h3><ul><li>RAW + JPEG senza correzioni, video originali.</li><li>Tutti gli scarti, nomi file secondo i codici.</li></ul></div>
+</div>
+</div></section>
+
+<footer><div class="wrap">Le spunte, i nomi e le note restano salvati su questo dispositivo. <button id="reset">AZZERA TUTTO</button></div></footer>
+
+<script>
+const T = [
+ {d:1, t:'I 7 look', w:'io', x:'La priorità assoluta. Per ogni fascia il vestito completo, dalla testa ai piedi: capi, colori, scarpe, accessori, gioielli, trucco, capelli.', l:['Base: illustrazioni della cliente + capi di Arepa Queer','Al massimo un outfit nero per Issue','Niente stampe con licenza (Disney, Super Mario…)']},
+ {d:1, t:'I props', w:'io', x:'Coprono i post del planning senza aggiungere scatti.', l:['Telefono a conchiglia (Stevie, Lola, Rafa) → The Phone Call','Occhiali + pose da Charlie’s Angels nella foto del trio → NYA’s Angels','Flash e uscita dalla porta di Arepa nel Walk-In → The Paparazzi Page','Iris: libro con scontrino · Lola: chewing-gum, caffè · Rafa: pallone · Stevie: manubri rosa · Jade: auricolari col filo, eyeliner · Ruby: occhiali tondi colorati, giacca di pelle · Naïma: gioielli d’oro']},
+ {d:1, t:'Cover coerenti', w:'both', x:'Le 7 cover finiscono una accanto all’altra: stessa luce, stesso fondo.', l:['Angolo cover ad Arepa con fondale portatile','oppure tutte le cover in studio']},
+ {d:1, t:'Full body', w:'both', x:'Decidere: scontornabili su fondo pulito (Wardrobe Computer, sticker) oppure ambientati. Le reference cambiano di conseguenza.'},
+ {d:1, t:'Assistente trucco e capelli', w:'davide', x:'Nina è truccatrice e modella: è il rischio più grande della giornata. Un aiuto anche solo per mezza giornata.'},
+ {d:1, t:'Domande alla cliente', w:'davide', x:'', l:['Data e uso dell’hero video','Diritti d’uso: solo post organici o anche pubblicità?','Conferma della data di consegna (primo post l’8 gennaio)']},
+ {d:2, t:'Reference ad hoc', w:'io', x:'Con look e props decisi: reference con le nostre ragazze vestite come sul set.', l:['27 foto (le 7 foto prodotto restano senza)','11 video']},
+ {d:2, t:'Aggiornare team brief e app', w:'io', x:'Look, props e reference nuove dentro le tre app. Su ogni card: il look e i props della ragazza.'},
+ {d:2, t:'Call sheet', w:'davide', x:'', l:['Data, orari di arrivo','Indirizzi di Arepa Queer e dello studio','Contatti di tutta la squadra','Chi porta cosa: fasce, fondale, luci, props']},
+ {d:2, t:'Fasce fisiche', w:'davide', x:'Quante ce ne sono? Per il prodotto e per l’hero servono tutte e 7 nello stesso momento.'},
+ {d:2, t:'Prova delle app sull’iPad', w:'both', x:'Aprire le app sull’iPad del set e verificare che si vedano bene e che le spunte funzionino.'},
+ {d:2, t:'Briefing a Linh', w:'davide', x:'', l:['Backstage col telefono per “Making Issue 001”','Selfie di Jade a metà trucco per “Open Chat”']},
+];
+const KEY = 'nya-plan-v1';
+let S = {}; try { S = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const WHO = [['io','IO'],['davide','DAVIDE'],['both','ENTRAMBI']];
+let f = 'all';
+function render() {
+  let html = '', last = 0, done = 0;
+  T.forEach((x, i) => {
+    const s = S[i] || {}, w = s.w || x.w, ok = !!s.ok;
+    if (ok) done++;
+    if (x.d !== last) { html += `<div class="day"><h3><span>GIORNO ${x.d}</span>${x.d === 1 ? 'Oggi · decisioni' : 'Domani · produzione'}</h3>`; last = x.d; }
+    const hide = (f === 'io' && w === 'davide') || (f === 'davide' && w === 'io') || (f === 'open' && ok);
+    html += `<div class="task${ok ? ' done' : ''}${hide ? ' hidden' : ''}" data-i="${i}">
+      <button class="chk" aria-label="fatto">${ok ? '✓' : ''}</button>
+      <div><div class="tt">${esc(x.t)}</div><div class="td">${esc(x.x)}${x.l ? '<ul>' + x.l.map(y => '<li>' + esc(y) + '</li>').join('') + '</ul>' : ''}</div>
+      <div class="who">${WHO.map(([k, n]) => `<button data-w="${k}" class="${w === k ? 'on' : ''}">${n}</button>`).join('')}</div>
+      <textarea class="note" placeholder="Note…">${esc(s.n || '')}</textarea></div></div>`;
+    if (!T[i + 1] || T[i + 1].d !== x.d) html += '</div>';
+  });
+  document.getElementById('tasks').innerHTML = html;
+  document.getElementById('cnt').textContent = done + '/' + T.length;
+  document.getElementById('bar').style.width = (100 * done / T.length) + '%';
+}
+document.getElementById('tasks').addEventListener('click', e => {
+  const t = e.target.closest('.task'); if (!t) return; const i = t.dataset.i; S[i] = S[i] || {};
+  if (e.target.closest('.chk')) { S[i].ok = !S[i].ok; save(); render(); }
+  const b = e.target.closest('[data-w]'); if (b) { S[i].w = b.dataset.w; save(); render(); }
+});
+document.getElementById('tasks').addEventListener('input', e => {
+  if (!e.target.classList.contains('note')) return; const i = e.target.closest('.task').dataset.i; S[i] = S[i] || {}; S[i].n = e.target.value; save();
+});
+document.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { f = b.dataset.f; document.querySelectorAll('[data-f]').forEach(x => x.classList.toggle('on', x === b)); render(); });
+document.getElementById('reset').onclick = () => { if (confirm('Azzerare spunte, nomi e note?')) { S = {}; save(); render(); } };
+render();
+</script>
+</body></html>
