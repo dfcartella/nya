@@ -2,127 +2,176 @@
 <meta name="robots" content="noindex,nofollow"><title>NYA Looks</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
 <style>
-:root { --ink:#000; --paper:#fff; --mute:#6b6b6b; --line:#e3e3e3; }
+:root { --ink:#000; --paper:#fff; --mute:#6b6b6b; --line:#e3e3e3; --soft:#f4f4f4; }
 * { box-sizing:border-box; }
 html { scroll-behavior:smooth; }
 body { margin:0; background:var(--paper); color:var(--ink); font-family:Inter, system-ui, sans-serif; font-size:16px; line-height:1.5; }
-.wrap { max-width:980px; margin:0 auto; padding:0 16px; }
+.wrap { max-width:1040px; margin:0 auto; padding:0 16px; }
 header { background:var(--ink); color:#fff; padding:44px 0 32px; }
 .logo { height:34px; filter:brightness(0) invert(1); }
 h1 { font-size:clamp(52px, 11vw, 112px); font-weight:900; letter-spacing:-.055em; line-height:.86; margin:16px 0 0; }
-.lead { max-width:620px; margin:16px 0 0; font-size:17px; color:#cfcfcf; }
+.lead { max-width:660px; margin:16px 0 0; font-size:17px; color:#cfcfcf; }
 .lead b { color:#fff; }
 nav { display:flex; flex-wrap:wrap; gap:8px; margin-top:22px; }
 nav a { color:#fff; text-decoration:none; font-size:12px; font-weight:800; letter-spacing:.12em; border:1px solid #fff; padding:7px 12px; }
-section { padding:36px 0 8px; }
-.eyebrow { margin:0 0 6px; font-size:13px; font-weight:900; letter-spacing:.2em; border-bottom:2px solid #000; padding-bottom:8px; }
-.card { padding:26px 0 36px; border-bottom:1px solid var(--line); }
-.card:last-child { border-bottom:0; }
-.top { display:flex; gap:20px; align-items:flex-end; }
-.bp { width:150px; height:180px; object-fit:cover; display:block; flex:none; }
-.band { margin:0; font-size:13px; font-weight:800; letter-spacing:.1em; }
-.band small { font-weight:500; letter-spacing:0; color:var(--mute); font-size:12px; }
-.mute { color:var(--mute); font-weight:600; }
-h2 { font-size:clamp(40px, 8vw, 76px); font-weight:900; letter-spacing:-.05em; line-height:.9; margin:8px 0 0; }
-.board { margin:18px 0 0; background:#f2f2f2; padding:10px; }
-.board img { width:100%; max-height:620px; object-fit:contain; display:block; }
-figcaption { font-size:11px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; margin-top:8px; color:var(--mute); }
-.blks { display:grid; grid-template-columns:1.3fr 1fr 1fr; gap:24px; margin-top:18px; }
-h3 { font-size:12px; font-weight:900; letter-spacing:.16em; text-transform:uppercase; margin:0 0 8px; }
-.blk { border-top:1px solid #000; padding:12px 0 14px; }
-.blk p { margin:0; }
-ul { margin:6px 0 0; padding-left:18px; } li { margin:0 0 3px; }
-.pal { display:flex; flex-wrap:wrap; gap:8px 14px; margin-bottom:8px; }
+section { padding:44px 0; border-bottom:2px solid #000; }
+.model:nth-of-type(even) { background:var(--soft); }
+.mh { display:flex; flex-wrap:wrap; align-items:baseline; gap:6px 18px; }
+h2 { font-size:clamp(48px, 9vw, 96px); font-weight:900; letter-spacing:-.055em; line-height:.86; margin:0; }
+.plays { margin:0; font-size:14px; font-weight:800; letter-spacing:.14em; color:var(--mute); }
+.base, .bring { margin:14px 0 0; max-width:760px; }
+.base b, .bring b, .watch b, .sig span { display:inline-block; font-size:11px; font-weight:900; letter-spacing:.14em; text-transform:uppercase; margin-right:8px; }
+.cards { display:grid; grid-template-columns:1fr 1fr; gap:28px; margin-top:24px; }
+.cards.one { grid-template-columns:minmax(0, 520px); }
+.card { min-width:0; }
+.top { display:flex; gap:14px; align-items:flex-end; }
+.bp { width:112px; height:136px; object-fit:cover; display:block; flex:none; }
+.iss { margin:0; font-size:11px; font-weight:800; letter-spacing:.16em; color:var(--mute); }
+.cn { font-size:32px; font-weight:900; letter-spacing:-.03em; line-height:1; margin:2px 0 2px; }
+.bn { margin:0; font-size:13px; color:var(--mute); }
+.sig { margin:8px 0 0; font-weight:800; }
+.board { margin:14px 0 0; background:#fff; border:1px solid var(--line); padding:8px; }
+.board img { width:100%; height:300px; object-fit:contain; display:block; }
+figcaption { font-size:10px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; margin-top:6px; color:var(--mute); }
+h4 { font-size:12px; font-weight:900; letter-spacing:.16em; text-transform:uppercase; margin:0 0 8px; }
+.sty { border-top:1px solid #000; margin-top:14px; padding-top:12px; }
+.sty ul { margin:6px 0 0; padding-left:18px; } .sty li { margin:0 0 3px; }
+.pal { display:flex; flex-wrap:wrap; gap:8px 14px; margin-bottom:6px; }
 .sw { display:flex; align-items:center; gap:6px; font-size:13px; font-weight:700; }
 .sw i { width:16px; height:16px; border:1px solid #000; display:inline-block; }
-.fab { font-size:14px; color:var(--mute); }
-.props { margin-top:8px !important; font-size:14px; }
-.props b { font-size:11px; letter-spacing:.14em; text-transform:uppercase; margin-right:6px; }
-.asks { display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:12px; margin-top:14px; }
-.ask { border:1px solid #000; padding:14px; }
-.ask p { margin:6px 0 0; font-size:14px; }
-.note { font-size:14px; color:var(--mute); margin:14px 0 0; }
+.fab { margin:0; font-size:14px; color:var(--mute); }
+.mu { margin-top:28px; }
+.mu table { width:100%; border-collapse:collapse; background:#fff; }
+.mu th, .mu td { text-align:left; vertical-align:top; padding:9px 10px; border:1px solid var(--line); font-size:15px; }
+.mu tr:first-child th { font-size:12px; font-weight:900; letter-spacing:.14em; background:#000; color:#fff; border-color:#000; }
+.mu tr th:first-child { width:84px; font-size:11px; font-weight:900; letter-spacing:.14em; text-transform:uppercase; }
+.mu tr.chg td { font-weight:700; }
+.mu td.same { color:var(--mute); } .mu td.same span { font-size:12px; }
+.eyebrow { margin:0 0 6px; font-size:13px; font-weight:900; letter-spacing:.2em; }
+.groups { display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:16px; margin-top:18px; }
+.grp { border:1px solid #000; padding:16px; }
+.grp p { margin:6px 0 0; }
+.th { display:flex; gap:6px; margin-bottom:12px; }
+.th img { width:64px; height:78px; object-fit:cover; }
+.mute { color:var(--mute); font-weight:600; }
+.grid { display:grid; gap:14px; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); margin-top:18px; }
+.box { border:1px solid #000; padding:16px; background:#fff; }
+label { display:flex; gap:10px; align-items:flex-start; padding:6px 0; border-top:1px solid var(--line); cursor:pointer; font-size:15px; }
+label input { width:18px; height:18px; margin:2px 0 0; accent-color:#000; flex:none; }
+label:has(input:checked) { color:var(--mute); text-decoration:line-through; }
+.props { width:100%; max-width:620px; border-collapse:collapse; margin-top:18px; }
+.props td { padding:8px 0; border-top:1px solid var(--line); } .props td:last-child { color:var(--mute); }
+.rules { margin:14px 0 0; padding-left:18px; max-width:760px; } .rules li { margin:0 0 6px; }
 footer { padding:30px 0 50px; color:var(--mute); font-size:13px; }
-@media (max-width:640px) {
-  .bp { width:110px; height:132px; }
-  .top { gap:14px; }
-  .board { padding:4px; }
-  .blks { grid-template-columns:1fr; gap:0; }
+@media (max-width:760px) {
+  .cards { grid-template-columns:1fr; gap:34px; }
+  .board img { height:auto; max-height:420px; }
+  .mu th, .mu td { padding:8px 6px; font-size:14px; }
+  .mu tr th:first-child { width:62px; font-size:10px; }
 }
 </style></head><body>
 <header><div class="wrap">
 <img class="logo" src="img/logo.png" alt="NYA">
 <h1>LOOKS</h1>
-<p class="lead">Seven headbands, seven looks. The client’s personality board for each one, then <b>styling</b> for the shop and <b>make-up and hair</b> for the chair. A guideline, not a shopping list.</p>
-<nav><a href="#iris">IRIS</a><a href="#naima">NAÏMA</a><a href="#jade">JADE</a><a href="#ruby">RUBY</a><a href="#stevie">STEVIE</a><a href="#lola">LOLA</a><a href="#rafa">RAFA</a><a href="#ask">BRING</a></nav>
+<p class="lead">Four girls, seven headbands. Each girl has <b>one base</b> for the day and changes only what makes the second character. Each character has <b>one signature</b>: that one is a must, everything else is a direction to adapt to the girl.</p>
+<nav><a href="#carolina">CAROLINA</a><a href="#esther">ESTHER</a><a href="#nina">NINA</a><a href="#delfi">DELFI</a><a href="#together">TOGETHER</a><a href="#kit">KIT</a><a href="#props">PROPS</a></nav>
 </div></header>
-<section><div class="wrap"><p class="eyebrow">ISSUE 01</p><article class="card" id="iris">
+<section><div class="wrap">
+<p class="eyebrow">THE RULES</p>
+<ul class="rules">
+<li><b>The headband is the star:</b> whole, visible, never covered by hair.</li>
+<li><b>Work with their real hair:</b> the client photos are a mood, not a haircut.</li>
+<li><b>Less change, more character:</b> keep the base, switch the signature.</li>
+<li><b>2000s and glossy:</b> strong colour and attitude, never “clean girl”.</li>
+</ul></div></section>
+<section class="model" id="carolina"><div class="wrap">
+<div class="mh"><h2>CAROLINA</h2><p class="plays">IRIS + RUBY</p></div>
+<p class="base"><b>Her base for the day</b> Natural waves · fresh skin with freckles · short burgundy nails, good for both</p>
+<div class="cards "><article class="card" id="iris">
 <div class="top"><img class="bp" src="img/r/b-iris.jpg" alt="IRIS headband">
-<div><p class="band">IRIS <span class="mute">(Issue 01)</span><br><small>Purple, lime edge</small></p><h2>CAROLINA</h2></div></div>
+<div><p class="iss">ISSUE 01</p><h3 class="cn">IRIS</h3><p class="bn">Purple, lime edge</p>
+<p class="sig"><span>Signature</span>Very flushed cheeks</p></div></div>
 <figure class="board"><img src="img/r/m-iris.jpg" alt="IRIS personality board" loading="lazy"><figcaption>Personality · client board</figcaption></figure>
-<div class="blks">
-<div class="blk"><h3>Styling</h3><div class="pal"><span class="sw"><i style="background:#6B7A3A"></i>Olive</span><span class="sw"><i style="background:#8B2FC9"></i>Purple</span><span class="sw"><i style="background:#C6FF6B"></i>Lime</span><span class="sw"><i style="background:#6E1E2C"></i>Burgundy</span></div>
-<p class="fab">Chunky knit, crochet, plaid, faux fur</p><ul><li>Green knit or crochet top</li><li>Plaid: skirt, dress or coat</li><li>Purple trousers or tights</li><li>Fur-collar jacket, headscarf</li></ul><p class="props"><b>Props</b> A book · tinted glasses</p></div>
-<div class="blk"><h3>Make-up</h3><ul><li>Very flushed cheeks: the key of the look</li><li>Berry tinted balm</li><li>Fresh skin, soft brown mascara</li></ul></div>
-<div class="blk"><h3>Hair</h3><p>Long, straight, centre part, behind the ears.</p></div>
-</div></article><article class="card" id="naima">
-<div class="top"><img class="bp" src="img/r/b-naima.jpg" alt="NAÏMA headband">
-<div><p class="band">NAÏMA <span class="mute">(Issue 01)</span><br><small>Leopard with small red stars</small></p><h2>ESTHER</h2></div></div>
-<figure class="board"><img src="img/r/m-naima.jpg" alt="NAÏMA personality board" loading="lazy"><figcaption>Personality · client board</figcaption></figure>
-<div class="blks">
-<div class="blk"><h3>Styling</h3><div class="pal"><span class="sw"><i style="background:#111111"></i>Black</span><span class="sw"><i style="background:radial-gradient(circle at 30% 30%,#3a2412 18%,transparent 20%),radial-gradient(circle at 70% 65%,#3a2412 16%,transparent 18%),#C98A3E"></i>Leopard</span><span class="sw"><i style="background:#D4A53C"></i>Gold</span><span class="sw"><i style="background:#D6262E"></i>Red</span></div>
-<p class="fab">Leopard, satin, stretch</p><ul><li>Black tank or halter, open back</li><li>Leopard top or slip dress</li><li>Low-rise jeans or black trousers</li><li>Lots of gold</li></ul><p class="props"><b>Props</b> Gold jewellery</p></div>
-<div class="blk"><h3>Make-up</h3><ul><li>Soft brown smoky eye, full lashes</li><li>Bronzer + highlighter</li><li>Deep red or 90s brown lip</li><li>Long almond nails</li></ul></div>
-<div class="blk"><h3>Hair</h3><p>High curly updo, curls framing the face.</p></div>
-</div></article></div></section><section><div class="wrap"><p class="eyebrow">ISSUE 02</p><article class="card" id="jade">
-<div class="top"><img class="bp" src="img/r/b-jade.jpg" alt="JADE headband">
-<div><p class="band">JADE <span class="mute">(Issue 02)</span><br><small>Navy, electric blue stripe</small></p><h2>NINA</h2></div></div>
-<figure class="board"><img src="img/r/m-jade.jpg" alt="JADE personality board" loading="lazy"><figcaption>Personality · client board</figcaption></figure>
-<div class="blks">
-<div class="blk"><h3>Styling</h3><div class="pal"><span class="sw"><i style="background:#111111"></i>Black</span><span class="sw"><i style="background:#FFFFFF"></i>White</span><span class="sw"><i style="background:#C9CCD1"></i>Silver</span><span class="sw"><i style="background:#1F4FD1"></i>Electric blue</span></div>
-<p class="fab">Mesh, leather, metallic</p><ul><li>Black and white, nothing soft</li><li>Tight tank or crop, cargos or black trousers</li><li>Wraparound or shield sunglasses</li><li>Silver chains, belt bag</li></ul><p class="props"><b>Props</b> Wired earphones · chrome sunglasses</p></div>
-<div class="blk"><h3>Make-up</h3><ul><li>Smoky eye: black, silver or blue, sharp liner</li><li>Matte skin</li><li>Nude-mauve lips</li><li>Dark nails</li></ul></div>
-<div class="blk"><h3>Hair</h3><p>Flat-ironed, glassy, centre part.</p></div>
-</div></article><article class="card" id="ruby">
+<div class="sty"><h4>Styling</h4><div class="pal"><span class="sw"><i style="background:#6B7A3A"></i>Olive</span><span class="sw"><i style="background:#8B2FC9"></i>Purple</span><span class="sw"><i style="background:#C6FF6B"></i>Lime</span><span class="sw"><i style="background:#6E1E2C"></i>Burgundy</span></div><p class="fab">Chunky knit, crochet, plaid, faux fur</p><ul><li>Green knit or crochet top</li><li>Plaid: skirt, dress or coat</li><li>Purple trousers or tights</li><li>Fur-collar jacket, headscarf</li></ul></div>
+</article><article class="card" id="ruby">
 <div class="top"><img class="bp" src="img/r/b-ruby.jpg" alt="RUBY headband">
-<div><p class="band">RUBY <span class="mute">(Issue 02)</span><br><small>Orange and purple zebra</small></p><h2>CAROLINA</h2></div></div>
+<div><p class="iss">ISSUE 02</p><h3 class="cn">RUBY</h3><p class="bn">Orange and purple zebra</p>
+<p class="sig"><span>Signature</span>Black kohl “from yesterday”</p></div></div>
 <figure class="board"><img src="img/r/m-ruby.jpg" alt="RUBY personality board" loading="lazy"><figcaption>Personality · client board</figcaption></figure>
-<div class="blks">
-<div class="blk"><h3>Styling</h3><div class="pal"><span class="sw"><i style="background:#6E1E2C"></i>Burgundy</span><span class="sw"><i style="background:#F08A24"></i>Orange</span><span class="sw"><i style="background:#7A4A2B"></i>Leather</span><span class="sw"><i style="background:#6E8DB5"></i>Denim</span></div>
-<p class="fab">Red leather, faux fur, patchwork, studs</p><ul><li>Burgundy or red leather</li><li>Big faux fur coat</li><li>Patterned mini or jeans</li><li>Chunky boots or heels, studded belt</li><li>Not all black: Jade is in black next to her</li></ul><p class="props"><b>Props</b> Round tinted glasses · backstage pass</p></div>
-<div class="blk"><h3>Make-up</h3><ul><li>Smudged kohl “from yesterday”</li><li>Satin terracotta lips</li><li>Natural skin, freckles</li><li>Burgundy nails, chipped</li></ul></div>
-<div class="blk"><h3>Hair</h3><p>Big messy waves.</p></div>
-</div></article></div></section><section><div class="wrap"><p class="eyebrow">ISSUE 03</p><article class="card" id="stevie">
-<div class="top"><img class="bp" src="img/r/b-stevie.jpg" alt="STEVIE headband">
-<div><p class="band">STEVIE <span class="mute">(Issue 03)</span><br><small>Hot pink, turquoise edge</small></p><h2>DELFI</h2></div></div>
-<figure class="board"><img src="img/r/m-stevie.jpg" alt="STEVIE personality board" loading="lazy"><figcaption>Personality · client board</figcaption></figure>
-<div class="blks">
-<div class="blk"><h3>Styling</h3><div class="pal"><span class="sw"><i style="background:#FF2D8F"></i>Hot pink</span><span class="sw"><i style="background:#D6262E"></i>Red</span><span class="sw"><i style="background:#2FD9C8"></i>Turquoise</span><span class="sw"><i style="background:#6E8DB5"></i>Denim</span></div>
-<p class="fab">Cotton, denim, corduroy</p><ul><li>Bright baby tee or tank</li><li>Red or hot pink trousers, or baggy jeans</li><li>Big headphones, funny sunglasses</li><li>Easy and sporty, a bit silly</li></ul><p class="props"><b>Props</b> Flip phone · headphones · pink dumbbells</p></div>
-<div class="blk"><h3>Make-up</h3><ul><li>Dewy skin, glitter on the cheekbones</li><li>Pink gloss</li><li>Rosy cheeks</li><li>Bright pink nails</li></ul></div>
-<div class="blk"><h3>Hair</h3><p>Big defined curls.</p></div>
-</div></article><article class="card" id="lola">
-<div class="top"><img class="bp" src="img/r/b-lola.jpg" alt="LOLA headband">
-<div><p class="band">LOLA <span class="mute">(Issue 03)</span><br><small>Pink cow print</small></p><h2>NINA</h2></div></div>
-<figure class="board"><img src="img/r/m-lola.jpg" alt="LOLA personality board" loading="lazy"><figcaption>Personality · client board</figcaption></figure>
-<div class="blks">
-<div class="blk"><h3>Styling</h3><div class="pal"><span class="sw"><i style="background:#F6A5C6"></i>Pink</span><span class="sw"><i style="background:#F3E8D2"></i>Cream</span><span class="sw"><i style="background:#7A4A2B"></i>Leather</span><span class="sw"><i style="background:#6E8DB5"></i>Denim</span></div>
-<p class="fab">Soft knit, pastel plaid, leather, shearling</p><ul><li>Pastel plaid shirt or soft pink knit</li><li>Brown leather or shearling jacket</li><li>White tank and jeans</li><li>Bandana, tinted sunglasses, a big bag</li></ul><p class="props"><b>Props</b> Bubble gum · takeaway coffee · flip phone</p></div>
-<div class="blk"><h3>Make-up</h3><ul><li>Pink blush swept up</li><li>Pink gloss</li><li>Luminous skin</li><li>Milky pink nails</li></ul></div>
-<div class="blk"><h3>Hair</h3><p>Straight and glossy, centre part.</p></div>
-</div></article><article class="card" id="rafa">
+<div class="sty"><h4>Styling</h4><div class="pal"><span class="sw"><i style="background:#6E1E2C"></i>Burgundy</span><span class="sw"><i style="background:#F08A24"></i>Orange</span><span class="sw"><i style="background:#7A4A2B"></i>Leather</span><span class="sw"><i style="background:#6E8DB5"></i>Denim</span></div><p class="fab">Red leather, faux fur, patchwork, studs</p><ul><li>Burgundy or red leather</li><li>Big faux fur coat</li><li>Patterned mini or jeans</li><li>Chunky boots, studded belt</li><li>Not all black: Jade is in black next to her</li></ul></div>
+</article></div>
+<div class="mu"><h4>Make-up and hair · IRIS → RUBY · only the bold rows change</h4><table><tr><th></th><th>IRIS</th><th>RUBY</th></tr><tr><th>Skin</th><td colspan="2" class="same">Fresh, freckles visible <span>· same for both</span></td></tr><tr class="chg"><th>Eyes</th><td>Brown mascara</td><td>Add black kohl, smudged in the waterline</td></tr><tr class="chg"><th>Cheeks</th><td>Very flushed</td><td>Barely there</td></tr><tr class="chg"><th>Lips</th><td>Berry balm</td><td>Satin terracotta</td></tr><tr class="chg"><th>Hair</th><td>Her waves, centre part, behind the ears</td><td>Same waves scrunched up: texturiser, more volume</td></tr><tr><th>Nails</th><td colspan="2" class="same">Short burgundy <span>· same for both</span></td></tr></table></div>
+<p class="bring"><b>Ask her to bring</b> Jeans, a short skirt, a knit, boots, her gold jewellery</p>
+</div></section><section class="model" id="esther"><div class="wrap">
+<div class="mh"><h2>ESTHER</h2><p class="plays">RAFA + NAÏMA</p></div>
+<p class="base"><b>Her base for the day</b> Natural curls · warm bronze glow · long almond caramel nails, good for both</p>
+<div class="cards "><article class="card" id="rafa">
 <div class="top"><img class="bp" src="img/r/b-rafa.jpg" alt="RAFA headband">
-<div><p class="band">RAFA <span class="mute">(Issue 03)</span><br><small>Yellow, lilac edge</small></p><h2>ESTHER</h2></div></div>
+<div><p class="iss">ISSUE 03</p><h3 class="cn">RAFA</h3><p class="bn">Yellow, lilac edge</p>
+<p class="sig"><span>Signature</span>Bronze glow</p></div></div>
 <figure class="board"><img src="img/r/m-rafa.jpg" alt="RAFA personality board" loading="lazy"><figcaption>Personality · client board</figcaption></figure>
-<div class="blks">
-<div class="blk"><h3>Styling</h3><div class="pal"><span class="sw"><i style="background:#F5DC3C"></i>Yellow</span><span class="sw"><i style="background:#C6FF6B"></i>Lime</span><span class="sw"><i style="background:#F6A5C6"></i>Pink</span><span class="sw"><i style="background:#2FD9C8"></i>Turquoise</span></div>
-<p class="fab">Jersey, nylon, denim</p><ul><li>Baby tee, bikini top or crop tank</li><li>Low-rise jeans or pastel track pants</li><li>Trucker cap, sunglasses</li><li>Trainers or flip-flops, gold hoops</li></ul><p class="props"><b>Props</b> Basketball · cap</p></div>
-<div class="blk"><h3>Make-up</h3><ul><li>Bronze glow + highlighter</li><li>Smudged brown liner</li><li>Brown lip liner + clear gloss</li><li>Lilac nails</li></ul></div>
-<div class="blk"><h3>Hair</h3><p>Big blow-out waves.</p></div>
-</div></article></div></section>
-<section id="ask"><div class="wrap"><p class="eyebrow">WHAT THE GIRLS BRING FROM HOME</p>
-<div class="asks"><div class="ask"><b>CAROLINA</b> <span class="mute">Iris + Ruby</span><p>jeans, a short skirt, a cardigan or knit, boots, glasses, her gold jewellery</p></div><div class="ask"><b>ESTHER</b> <span class="mute">Naïma + Rafa</span><p>black tops, low-rise trousers or cargos, sporty crop tops, chunky trainers, her gold jewellery</p></div><div class="ask"><b>NINA</b> <span class="mute">Jade + Lola</span><p>black trousers, black tops, platform boots, a mini skirt, cute tops, silver jewellery</p></div><div class="ask"><b>DELFI</b> <span class="mute">Stevie</span><p>sporty tops, anything hot pink or turquoise, chunky trainers</p></div></div>
-<p class="note">Hair starts from the client’s headband photos: adapt it to each girl’s real hair. The headband always stays whole and visible.</p>
+<div class="sty"><h4>Styling</h4><div class="pal"><span class="sw"><i style="background:#F5DC3C"></i>Yellow</span><span class="sw"><i style="background:#C6FF6B"></i>Lime</span><span class="sw"><i style="background:#F6A5C6"></i>Pink</span><span class="sw"><i style="background:#2FD9C8"></i>Turquoise</span></div><p class="fab">Jersey, nylon, denim</p><ul><li>Baby tee, bikini top or crop tank</li><li>Low-rise jeans or pastel track pants</li><li>Trucker cap, sunglasses</li><li>Trainers or flip-flops, gold hoops</li></ul></div>
+</article><article class="card" id="naima">
+<div class="top"><img class="bp" src="img/r/b-naima.jpg" alt="NAÏMA headband">
+<div><p class="iss">ISSUE 01</p><h3 class="cn">NAÏMA</h3><p class="bn">Leopard with small red stars</p>
+<p class="sig"><span>Signature</span>Brown smoky eye + 90s lip</p></div></div>
+<figure class="board"><img src="img/r/m-naima.jpg" alt="NAÏMA personality board" loading="lazy"><figcaption>Personality · client board</figcaption></figure>
+<div class="sty"><h4>Styling</h4><div class="pal"><span class="sw"><i style="background:#111111"></i>Black</span><span class="sw"><i style="background:radial-gradient(circle at 30% 30%,#3a2412 18%,transparent 20%),radial-gradient(circle at 70% 65%,#3a2412 16%,transparent 18%),#C98A3E"></i>Leopard</span><span class="sw"><i style="background:#D4A53C"></i>Gold</span><span class="sw"><i style="background:#D6262E"></i>Red</span></div><p class="fab">Leopard, satin, stretch</p><ul><li>Black tank or halter, open back</li><li>Leopard top or slip dress</li><li>Low-rise jeans or black trousers</li><li>Lots of gold</li></ul></div>
+</article></div>
+<div class="mu"><h4>Make-up and hair · RAFA → NAÏMA · only the bold rows change</h4><table><tr><th></th><th>RAFA</th><th>NAÏMA</th></tr><tr><th>Skin</th><td colspan="2" class="same">Bronzer + highlighter, glowing <span>· same for both</span></td></tr><tr class="chg"><th>Eyes</th><td>Smudged brown liner</td><td>Same liner taken into a soft smoky eye + lashes</td></tr><tr><th>Cheeks</th><td colspan="2" class="same">Warm bronze <span>· same for both</span></td></tr><tr class="chg"><th>Lips</th><td>Brown liner + clear gloss</td><td>Brown liner + gloss, or deep red</td></tr><tr class="chg"><th>Hair</th><td>Her curls down, big</td><td>Same curls up in a high puff, a few left out</td></tr><tr><th>Nails</th><td colspan="2" class="same">Long almond, caramel <span>· same for both</span></td></tr></table></div>
+<p class="bring"><b>Ask her to bring</b> Low-rise jeans or track pants, a crop top, a black top, trainers, her gold jewellery</p>
+</div></section><section class="model" id="nina"><div class="wrap">
+<div class="mh"><h2>NINA</h2><p class="plays">LOLA + JADE</p></div>
+<p class="base"><b>Her base for the day</b> Hair straightened once, it works for both · clean luminous skin · sheer milky nails</p>
+<div class="cards "><article class="card" id="lola">
+<div class="top"><img class="bp" src="img/r/b-lola.jpg" alt="LOLA headband">
+<div><p class="iss">ISSUE 03</p><h3 class="cn">LOLA</h3><p class="bn">Pink cow print</p>
+<p class="sig"><span>Signature</span>Pink blush swept up + pink gloss</p></div></div>
+<figure class="board"><img src="img/r/m-lola.jpg" alt="LOLA personality board" loading="lazy"><figcaption>Personality · client board</figcaption></figure>
+<div class="sty"><h4>Styling</h4><div class="pal"><span class="sw"><i style="background:#F6A5C6"></i>Pink</span><span class="sw"><i style="background:#F3E8D2"></i>Cream</span><span class="sw"><i style="background:#7A4A2B"></i>Leather</span><span class="sw"><i style="background:#6E8DB5"></i>Denim</span></div><p class="fab">Soft knit, pastel plaid, leather, shearling</p><ul><li>Pastel plaid shirt or soft pink knit</li><li>Brown leather or shearling jacket</li><li>White tank and jeans</li><li>Bandana, tinted sunglasses, a big bag</li></ul></div>
+</article><article class="card" id="jade">
+<div class="top"><img class="bp" src="img/r/b-jade.jpg" alt="JADE headband">
+<div><p class="iss">ISSUE 02</p><h3 class="cn">JADE</h3><p class="bn">Navy, electric blue stripe</p>
+<p class="sig"><span>Signature</span>Sharp black liner</p></div></div>
+<figure class="board"><img src="img/r/m-jade.jpg" alt="JADE personality board" loading="lazy"><figcaption>Personality · client board</figcaption></figure>
+<div class="sty"><h4>Styling</h4><div class="pal"><span class="sw"><i style="background:#111111"></i>Black</span><span class="sw"><i style="background:#FFFFFF"></i>White</span><span class="sw"><i style="background:#C9CCD1"></i>Silver</span><span class="sw"><i style="background:#1F4FD1"></i>Electric blue</span></div><p class="fab">Mesh, leather, metallic</p><ul><li>Black and white, nothing soft</li><li>Tight tank or crop, cargos or black trousers</li><li>Wraparound or shield sunglasses</li><li>Silver chains, belt bag</li></ul></div>
+</article></div>
+<div class="mu"><h4>Make-up and hair · LOLA → JADE · only the bold rows change</h4><table><tr><th></th><th>LOLA</th><th>JADE</th></tr><tr class="chg"><th>Skin</th><td>Luminous</td><td>Powdered down, matte</td></tr><tr class="chg"><th>Eyes</th><td>Mascara, light inner corner</td><td>Sharp black liner, or smoky in black, silver or blue</td></tr><tr class="chg"><th>Cheeks</th><td>Pink, swept up</td><td>None</td></tr><tr class="chg"><th>Lips</th><td>Pink gloss</td><td>Nude-mauve</td></tr><tr class="chg"><th>Hair</th><td>Straight, soft and glossy</td><td>Same, sleeker: centre part, behind the ears</td></tr><tr class="chg"><th>Nails</th><td>Sheer milky pink</td><td>Same, or black press-ons</td></tr></table></div>
+<p class="bring"><b>Ask her to bring</b> Black trousers, a black top, platform boots, a white tank, jeans, silver jewellery</p>
+</div></section><section class="model" id="delfi"><div class="wrap">
+<div class="mh"><h2>DELFI</h2><p class="plays">STEVIE</p></div>
+<p class="base"><b>Her base for the day</b> One character only · natural blonde waves</p>
+<div class="cards one"><article class="card" id="stevie">
+<div class="top"><img class="bp" src="img/r/b-stevie.jpg" alt="STEVIE headband">
+<div><p class="iss">ISSUE 03</p><h3 class="cn">STEVIE</h3><p class="bn">Hot pink, turquoise edge</p>
+<p class="sig"><span>Signature</span>Glitter on the cheekbones</p></div></div>
+<figure class="board"><img src="img/r/m-stevie.jpg" alt="STEVIE personality board" loading="lazy"><figcaption>Personality · client board</figcaption></figure>
+<div class="sty"><h4>Styling</h4><div class="pal"><span class="sw"><i style="background:#FF2D8F"></i>Hot pink</span><span class="sw"><i style="background:#D6262E"></i>Red</span><span class="sw"><i style="background:#2FD9C8"></i>Turquoise</span><span class="sw"><i style="background:#6E8DB5"></i>Denim</span></div><p class="fab">Cotton, denim, corduroy</p><ul><li>Bright baby tee or tank</li><li>Red or hot pink trousers, or baggy jeans</li><li>Big headphones, funny sunglasses</li><li>Easy and sporty, a bit silly</li></ul></div>
+</article></div>
+<div class="mu"><h4>Make-up and hair · STEVIE</h4><table><tr><th></th><th>STEVIE</th></tr><tr><th>Skin</th><td>Dewy, glitter on the cheekbones</td></tr><tr><th>Eyes</th><td>Mascara, thin liner</td></tr><tr><th>Cheeks</th><td>Rosy, high</td></tr><tr><th>Lips</th><td>Pink gloss</td></tr><tr><th>Hair</th><td>Her waves, or two small buns on top</td></tr><tr><th>Nails</th><td>Bright pink</td></tr></table></div>
+<p class="bring"><b>Ask her to bring</b> Bright tees or tanks, baggy jeans or coloured trousers, trainers</p>
+</div></section>
+<section id="together"><div class="wrap">
+<p class="eyebrow">TOGETHER</p><h2>The groups</h2>
+<p class="base">They are shot side by side: they must look different and belong together.</p>
+<div class="groups"><div class="grp"><div class="th"><img src="img/r/b-iris.jpg" alt=""><img src="img/r/b-naima.jpg" alt=""></div><p class="iss">ISSUE 01</p><h3 class="cn">Iris + Naïma</h3><p class="mute">Carolina + Esther</p><p>Soft next to hard: green knit and flushed cheeks beside black, leopard and gold. Waves down beside curls up.</p><p class="watch"><b>Watch</b> Not both in black.</p></div><div class="grp"><div class="th"><img src="img/r/b-jade.jpg" alt=""><img src="img/r/b-ruby.jpg" alt=""></div><p class="iss">ISSUE 02</p><h3 class="cn">Jade + Ruby</h3><p class="mute">Nina + Carolina</p><p>Cold next to warm: black, silver and sleek hair beside burgundy leather, fur and big waves. Sharp liner beside smudged kohl.</p><p class="watch"><b>Watch</b> Ruby not all black.</p></div><div class="grp"><div class="th"><img src="img/r/b-stevie.jpg" alt=""><img src="img/r/b-lola.jpg" alt=""><img src="img/r/b-rafa.jpg" alt=""></div><p class="iss">ISSUE 03</p><h3 class="cn">Stevie + Lola + Rafa</h3><p class="mute">Delfi + Nina + Esther</p><p>Three brights, three hair textures: hot pink and red / soft pink and brown / yellow and lime. Blonde waves, straight, curls.</p><p class="watch"><b>Watch</b> Stevie and Lola not in the same pink: Stevie bright, Lola soft.</p></div></div>
+</div></section>
+<section id="kit"><div class="wrap">
+<p class="eyebrow">FOR NINA</p><h2>The kit</h2>
+<p class="base">Tick what you have. It stays saved on your phone.</p>
+<div class="grid"><div class="box"><h4>Skin</h4><label><input type="checkbox" data-k="SkinSkin tint / dewy base"> Skin tint / dewy base</label><label><input type="checkbox" data-k="SkinPowder (Jade)"> Powder (Jade)</label><label><input type="checkbox" data-k="SkinBronzer + highlighter (Esther)"> Bronzer + highlighter (Esther)</label><label><input type="checkbox" data-k="SkinPink blush (Lola, Stevie)"> Pink blush (Lola, Stevie)</label><label><input type="checkbox" data-k="SkinCream flush (Iris)"> Cream flush (Iris)</label><label><input type="checkbox" data-k="SkinCosmetic glitter (Stevie)"> Cosmetic glitter (Stevie)</label><label><input type="checkbox" data-k="SkinSetting spray"> Setting spray</label></div><div class="box"><h4>Eyes</h4><label><input type="checkbox" data-k="EyesBlack liquid liner (Jade)"> Black liquid liner (Jade)</label><label><input type="checkbox" data-k="EyesBlack kohl (Ruby)"> Black kohl (Ruby)</label><label><input type="checkbox" data-k="EyesBrown liner + brown shadow (Rafa, Naïma)"> Brown liner + brown shadow (Rafa, Naïma)</label><label><input type="checkbox" data-k="EyesSilver or blue shimmer, optional (Jade)"> Silver or blue shimmer, optional (Jade)</label><label><input type="checkbox" data-k="EyesLashes (Naïma)"> Lashes (Naïma)</label><label><input type="checkbox" data-k="EyesBlack + brown mascara"> Black + brown mascara</label></div><div class="box"><h4>Lips</h4><label><input type="checkbox" data-k="LipsClear gloss"> Clear gloss</label><label><input type="checkbox" data-k="LipsPink gloss"> Pink gloss</label><label><input type="checkbox" data-k="LipsBrown lip liner"> Brown lip liner</label><label><input type="checkbox" data-k="LipsBerry balm"> Berry balm</label><label><input type="checkbox" data-k="LipsTerracotta"> Terracotta</label><label><input type="checkbox" data-k="LipsNude-mauve"> Nude-mauve</label><label><input type="checkbox" data-k="LipsDeep red"> Deep red</label></div><div class="box"><h4>Hair</h4><label><input type="checkbox" data-k="HairFlat iron (Nina)"> Flat iron (Nina)</label><label><input type="checkbox" data-k="HairCurl cream + diffuser (Esther, Delfi)"> Curl cream + diffuser (Esther, Delfi)</label><label><input type="checkbox" data-k="HairTexturising spray (Ruby)"> Texturising spray (Ruby)</label><label><input type="checkbox" data-k="HairEdge brush, pins, elastics (Naïma puff)"> Edge brush, pins, elastics (Naïma puff)</label><label><input type="checkbox" data-k="HairBobby pins for the bands"> Bobby pins for the bands</label></div><div class="box"><h4>Nails</h4><label><input type="checkbox" data-k="NailsBurgundy (Carolina)"> Burgundy (Carolina)</label><label><input type="checkbox" data-k="NailsCaramel (Esther)"> Caramel (Esther)</label><label><input type="checkbox" data-k="NailsSheer milky pink (Nina)"> Sheer milky pink (Nina)</label><label><input type="checkbox" data-k="NailsBlack press-ons, optional (Jade)"> Black press-ons, optional (Jade)</label><label><input type="checkbox" data-k="NailsBright pink (Delfi)"> Bright pink (Delfi)</label></div><div class="box"><h4>Changes</h4><label><input type="checkbox" data-k="ChangesMicellar water + cotton pads"> Micellar water + cotton pads</label><label><input type="checkbox" data-k="ChangesCotton buds"> Cotton buds</label><label><input type="checkbox" data-k="ChangesCape or towel"> Cape or towel</label></div></div>
+</div></section>
+<section id="props"><div class="wrap">
+<p class="eyebrow">ALL IN ONE PLACE</p><h2>Props</h2>
+<table class="props"><tr><td>Flip phone</td><td>Stevie, Lola, trio</td></tr><tr><td>Tinted glasses</td><td>Iris</td></tr><tr><td>A book</td><td>Iris</td></tr><tr><td>Gold jewellery</td><td>Naïma, Rafa</td></tr><tr><td>Wired earphones</td><td>Jade</td></tr><tr><td>Chrome sunglasses</td><td>Jade</td></tr><tr><td>Round tinted glasses</td><td>Ruby</td></tr><tr><td>Backstage pass</td><td>Ruby</td></tr><tr><td>Big headphones</td><td>Stevie</td></tr><tr><td>Pink dumbbells</td><td>Stevie</td></tr><tr><td>Bubble gum, takeaway coffee</td><td>Lola</td></tr><tr><td>Basketball, trucker cap</td><td>Rafa</td></tr></table>
 </div></section>
 <footer><div class="wrap">NYA · internal · styling, make-up and hair</div></footer>
+<script>
+const K = 'nya-kit-v2'; let s = {};
+try { s = JSON.parse(localStorage.getItem(K)) || {}; } catch (e) {}
+document.querySelectorAll('input[data-k]').forEach(i => {
+  i.checked = !!s[i.dataset.k];
+  i.addEventListener('change', () => { s[i.dataset.k] = i.checked; try { localStorage.setItem(K, JSON.stringify(s)); } catch (e) {} });
+});
+</script>
 </body></html>
